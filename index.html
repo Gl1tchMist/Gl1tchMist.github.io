@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gl1tchMist's Design</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: white;
+            border-bottom: 1px solid #eee;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 30px;
+            font-size: 1.1rem;
+            padding-bottom: 5px;
+        }
+        nav a.active {
+            border-bottom: 2px solid #333;
+            color: #000;
+            font-weight: 500;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        .filter-section {
+            margin-bottom: 30px;
+        }
+        .filter-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+        .filter-group span {
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .filter-btn {
+            background: #eee;
+            border: none;
+            padding: 8px 18px;
+            margin: 3px 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .filter-btn:hover {
+            background: #ddd;
+        }
+        .filter-btn.active {
+            background: #6c5ce7;
+            color: white;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+        .card-info {
+            padding: 12px 15px;
+        }
+        .card-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .card-info .tags {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .price-table th, .price-table td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+        .price-table thead {
+            background: #f5f5f5;
+        }
+        .price-table th {
+            font-weight: 500;
+        }
+        .price-table tbody tr {
+            border-bottom: 1px solid #eee;
+        }
+        .page {
+            display: none;
+        }
+        .page.active-page {
+            display: block;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ 周边设计</h1>
+        <nav>
+            <a href="#" class="nav-link active" data-page="gallery">作品</a>
+            <a href="#" class="nav-link" data-page="price">价格表</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- 作品展示页 -->
+        <div id="gallery-page" class="page active-page">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <span>🎨 风格：</span>
+                    <button class="filter-btn active" data-filter="style" data-value="all">全部</button>
+                    <button class="filter-btn" data-filter="style" data-value="可爱">可爱</button>
+                    <button class="filter-btn" data-filter="style" data-value="简约">简约</button>
+                    <button class="filter-btn" data-filter="style" data-value="日系">日系</button>
+                    <button class="filter-btn" data-filter="style" data-value="现代">现代</button>
+                </div>
+                <div class="filter-group">
+                    <span>📦 制品类型：</span>
+                    <button class="filter-btn active" data-filter="type" data-value="all">全部</button>
+                    <button class="filter-btn" data-filter="type" data-value="SET设计">SET设计</button>
+                    <button class="filter-btn" data-filter="type" data-value="吧唧设计">吧唧设计</button>
+                    <button class="filter-btn" data-filter="type" data-value="水印设计">水印设计</button>
+                    <button class="filter-btn" data-filter="type" data-value="色纸">色纸</button>
+                    <button class="filter-btn" data-filter="type" data-value="海报">海报</button>
+                </div>
+            </div>
+
+            <div class="gallery" id="gallery-container">
+                <!-- 作品卡片示例，需替换为自己的图片和文字 -->
+                <div class="card" data-style="可爱" data-type="SET设计">
+                    <img src="YUYANNANZHI-SET.jpg" alt="可爱SET设计">
+                    <div class="card-info">
+                        <h3>欲言难止-贺池</h3>
+                        <div class="tags">可爱风 · SET设计</div>
+                    </div>
+                </div>
+                <div class="card" data-style="日系" data-type="SET设计">
+                    <img src="BIELAIWUYANG-SET.jpg" alt="日系SET设计">
+                    <div class="card-info">
+                        <h3>别来无恙-顾拙言</h3>
+                        <div class="tags">日系 · SET设计</div>
+                    </div>
+                </div>
+                <div class="card" data-style="简约" data-type="SET设计">
+                    <img src="YIXINGWUTAI-SET.jpg" alt="简约SET设计">
+                    <div class="card-info">
+                        <h3>异形舞台</h3>
+                        <div class="tags">简约 · SET设计</div>
+                    </div>
+                </div>
+                <div class="card" data-style="简约" data-type="吧唧设计">
+                    <img src="WEI-1.jpg" alt="简约吧唧设计">
+                    <div class="card-info">
+                        <h3>小未</h3>
+                        <div class="tags">简约 · 吧唧设计</div>
+                    </div>
+                </div>
+                <div class="card" data-style="现代" data-type="水印设计">
+                    <img src="YUHUANG-1.jpg" alt="现代水印设计">
+                    <div class="card-info">
+                        <h3>全职高手-喻黄</h3>
+                        <div class="tags">现代 · 水印设计</div>
+                    </div>
+                </div>
+                <div class="card" data-style="可爱" data-type="SET设计">
+                    <img src="HENGXINGSHIKE-SET.jpg" alt="可爱SET设计">
+                    <div class="card-info">
+                        <h3>恒星时刻</h3>
+                        <div class="tags">可爱 · SET设计</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 价格表页 -->
+        <div id="price-page" class="page">
+            <h2>💰 服务价格</h2>
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th>制品</th>
+                        <th>详细说明</th>
+                        <th>价格</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>水印设计</td>
+                        <td>底价为自带图常稿价格</td>
+                        <td>¥60</td>
+                    </tr>
+                    <tr>
+                        <td>吧唧设计</td>
+                        <td>底价为普通双闪吧唧</td>
+                        <td>¥40</td>
+                    </tr>
+                    <tr>
+                        <td>拍立得设计</td>
+                        <td>底价为普通烫色/UV工艺</td>
+                        <td>¥50</td>
+                    </tr>
+                    <tr>
+                        <td>小卡设计</td>
+                        <td>底价为普通双面小卡</td>
+                        <td>¥50</td>
+                    </tr>
+                    <tr>
+                        <td>明信片设计</td>
+                        <td>底价为普通单面明信片（加烫色工艺免费）</td>
+                        <td>¥60</td>
+                    </tr>
+                    <tr>
+                        <td>亚克力制品</td>
+                        <td>底价为普通单面挂件/立牌，子母挂件/双面挂件在区间内浮动，满版之类的复杂工艺另外算</td>
+                        <td>¥40-55</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top:20px;color:#666;">※ 以上为基础同人无料常稿参考价，复杂需求另算，同人商用*2，加急*1.5，企业商用另议，欢迎私信💌</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 米画师 芝士黑椒魚 | 企业商稿合作联系  📮：354568263@qq.com  💚：pupcho4o8
+    </footer>
+
+    <script>
+        // 页面切换
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageName = link.dataset.page;
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                pages.forEach(page => {
+                    page.classList.remove('active-page');
+                    if (page.id === pageName + '-page') {
+                        page.classList.add('active-page');
+                    }
+                });
+            });
+        });
+
+        // 筛选逻辑
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+        let currentStyle = 'all';
+        let currentType = 'all';
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.dataset.filter; // 'style' 或 'type'
+                const value = btn.dataset.value;
+
+                // 激活状态切换
+                document.querySelectorAll(`.filter-btn[data-filter="${category}"]`).forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                if (category === 'style') {
+                    currentStyle = value;
+                } else if (category === 'type') {
+                    currentType = value;
+                }
+
+                cards.forEach(card => {
+                    const cardStyle = card.dataset.style;
+                    const cardType = card.dataset.type;
+                    const matchStyle = (currentStyle === 'all' || cardStyle === currentStyle);
+                    const matchType = (currentType === 'all' || cardType === currentType);
+                    card.style.display = (matchStyle && matchType) ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
